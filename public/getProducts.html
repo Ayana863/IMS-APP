@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS App</title>
+
+    <!-- style -->
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            width: 400px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <h2>Product List</h2>
+
+    <button onclick="getProducts()">Get All Products</button>
+
+    <ul id="list"></ul>
+
+
+
+
+    <!-- js script -->
+    <script>
+        function getProducts() {
+            fetch('/getProduct')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Failed to fetch products")
+                    }
+                    return response.json()
+                })
+                .then(data => {
+                    const list = document.getElementById('list')
+                    list.innerHTML = ''
+
+                    data.forEach(p => {
+                        const li = document.createElement('li')
+                        li.textContent = `${p.productName} - ${p.description}`
+                        list.appendChild(li)
+                    })
+                })
+                .catch(error => {
+                    console.error(error)
+                })
+        }
+    </script>
+
+</body>
+</html>
